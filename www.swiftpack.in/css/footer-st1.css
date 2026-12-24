@@ -1,0 +1,5 @@
+.footerPopupStyle,.footerPopupStyle .footerPopup-hover{background-color:#15725f;border-color:#2d308e}.footerPopupStyle form input,.footerPopupStyle form select,.footerPopupStyle form textarea.footerPopupTextarea{background-color:#fff;color:#3a3a3a},.footerPopupStyle .footerPopup-close,.footerPopupStyle .footerPopupHeading{color:#fff}.footerPopupStyle .footerPopup-hover,.footerPopupStyle .footerPopupHeading span{color:#ecd409}.footerPopupStyle form .footerPopupSubmit{background-color:#ecd409;color:#000}.tnk-mdl{color:#fff}.footerPopupStyle .intl-tel-input .country-list{background-color:#fff}
+
+.footerPopupStyle form .footerPopupPhone{top:-8px;}
+.footerPopupStyle form input {margin-top: 4px;}
+.footerPopupToolTip:before{content:"Minimize"; position:absolute; width:80px; height:30px; left:11px;top:-4px;color:#414141;background-color:#eee;border:1px solid #414141;padding:0;}

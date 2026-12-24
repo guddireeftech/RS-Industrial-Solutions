@@ -1,0 +1,3 @@
+# Netscape HTTP Cookie File
+# Written by HTTrack Website Copier
+.swiftpack.in	TRUE	/	FALSE	1797839856	iploc	gcniso%3DIN%7Cgcnnm%3DIndia%7Cgacrcy%3D20%7Cgip%3D125.99.1.91%7Cgcode%3D91

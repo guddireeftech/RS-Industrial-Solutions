@@ -1,0 +1,653 @@
+/* =====================================================================
+   RS Industrial Solutions - Modern Animations, Effects & Brand Theme
+   ===================================================================== */
+
+:root {
+  --rs-red: #d3172a;
+  --rs-red-dark: #9e0e1d;
+  --rs-black: #16161a;
+  --rs-charcoal: #26262e;
+  --rs-gold: #f5c542;
+  --rs-light: #f6f7f9;
+  --rs-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  --rs-shadow-hover: 0 20px 42px rgba(211, 23, 42, 0.22);
+}
+
+/* Smooth scrolling & typography polish */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Top Scroll Progress Bar */
+#rs-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0%;
+  background: linear-gradient(90deg, #ff3b4e, #d3172a, #16161a);
+  z-index: 99999;
+  transition: width 0.08s linear;
+  box-shadow: 0 0 10px rgba(211, 23, 42, 0.6);
+}
+
+/* Top Contact Info Bar */
+.rs-topbar {
+  background: linear-gradient(90deg, #16161a 0%, #2b1116 55%, #b31222 100%);
+  color: #fff;
+  font-size: 12.5px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.rs-topbar a {
+  color: #fff !important;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+.rs-topbar a:hover {
+  color: var(--rs-gold) !important;
+}
+.rs-topbar-item {
+  display: inline-block;
+  margin-right: 16px;
+}
+.rs-topbar-item i {
+  color: var(--rs-gold);
+  margin-right: 5px;
+}
+.rs-topbar-right {
+  text-align: right;
+}
+.rs-badge-india {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(245, 197, 66, 0.6);
+  color: var(--rs-gold);
+  padding: 1px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-left: 8px;
+}
+
+/* Sticky Glassmorphism Navbar Upgrade */
+header.navct {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-bottom: 2px solid transparent;
+}
+header.navct.rs-scrolled {
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14) !important;
+  border-bottom-color: var(--rs-red);
+}
+.navbar-brand {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+  height: auto !important;
+  display: flex;
+  align-items: center;
+}
+.navbar-brand img {
+  max-height: 76px;
+  width: auto !important;
+  height: auto !important;
+  transition: transform 0.35s ease, max-height 0.35s ease;
+}
+header.navct.rs-scrolled .navbar-brand img {
+  max-height: 60px;
+}
+.navbar-brand:hover img {
+  transform: scale(1.04);
+}
+.nav-item {
+  padding: 30px 10px 0 10px;
+  transition: padding 0.35s ease;
+}
+header.navct.rs-scrolled .nav-item {
+  padding-top: 22px;
+}
+.navbar-nav > li > a {
+  position: relative;
+  padding-bottom: 8px !important;
+}
+.navbar-nav > li > a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rs-red), var(--rs-black));
+  border-radius: 3px;
+  transition: all 0.32s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform: translateX(-50%);
+}
+.navbar-nav > li:hover > a::after,
+.navbar-nav > li.active > a::after {
+  width: 85%;
+}
+.dropdown-menu.megamenu {
+  animation: rsDropIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+  border-radius: 0 0 10px 10px;
+}
+@keyframes rsDropIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Inner Page Banner Polish */
+.ban-bg {
+  background: linear-gradient(135deg, #16161a 0%, #7d0c18 100%) !important;
+  overflow: hidden;
+  position: relative;
+}
+.ban-bg img {
+  animation: rsBannerFade 0.85s ease-out;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+@keyframes rsBannerFade {
+  from { opacity: 0; transform: scale(1.03); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Hero Carousel Ken Burns & Fade Slide Effect */
+#carousel-example-generic {
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  background: #0d1b2a;
+}
+#carousel-example-generic .item img {
+  width: 100%;
+  transform: scale(1);
+  transition: transform 8s ease-out;
+}
+#carousel-example-generic .item.active img {
+  animation: rsKenBurns 12s ease-in-out infinite alternate;
+}
+@keyframes rsKenBurns {
+  0%   { transform: scale(1); }
+  100% { transform: scale(1.045); }
+}
+#carousel-example-generic .carousel-control {
+  width: 6%;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+#carousel-example-generic:hover .carousel-control {
+  opacity: 1;
+}
+
+/* Scroll Reveal Animations */
+.rs-reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.rs-reveal.rs-slide-left {
+  transform: translateX(-36px);
+}
+.rs-reveal.rs-slide-right {
+  transform: translateX(36px);
+}
+.rs-reveal.rs-zoom-in {
+  transform: scale(0.92);
+}
+.rs-reveal.rs-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+}
+
+/* Action Strip Cards (Video, Call Us, Need Help, Brochure) */
+.rs-action-card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease;
+  background: #fff;
+  margin-top: -4px;
+}
+.rs-action-card img {
+  border-radius: 0 0 18px 18px;
+  width: 100%;
+  transition: transform 0.45s ease;
+}
+.rs-action-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+.rs-action-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--rs-shadow-hover);
+}
+.rs-action-card:hover img {
+  transform: scale(1.04);
+}
+.rs-action-card:hover::before {
+  left: 140%;
+}
+
+/* Modern Product Cards Hover, Tilt & Shine Sweep */
+.our-prod-imgb,
+.pro-cat {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px !important;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.38s ease,
+              border-color 0.35s ease !important;
+  border: 1px solid #ececec;
+  padding-bottom: 6px;
+}
+.our-prod-imgb img {
+  border: none !important;
+  border-bottom: 3px solid var(--rs-red) !important;
+  transition: transform 0.45s ease;
+  width: 100%;
+}
+.our-prod-imgb h2 {
+  padding: 0 10px;
+}
+.our-prod-imgb::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+  pointer-events: none;
+}
+.our-prod-imgb:hover {
+  transform: translateY(-8px) scale(1.02) !important;
+  box-shadow: var(--rs-shadow-hover) !important;
+  border-color: rgba(211, 23, 42, 0.4);
+}
+.our-prod-imgb:hover::after {
+  left: 140%;
+}
+.pro-cat:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--rs-shadow-hover);
+  border-color: rgba(211, 23, 42, 0.45);
+}
+.pro-cat .overlay {
+  backdrop-filter: blur(3px);
+  background: rgba(22, 22, 26, 0.9) !important;
+  transition: opacity 0.38s ease, transform 0.38s ease !important;
+}
+.pro-cat .cat-over-text,
+.pro-cat .cat-over-text a {
+  color: #fff !important;
+}
+.pro-cat .cat-over-text span.model {
+  color: var(--rs-gold);
+  font-weight: 700;
+  border-top-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Home Info Cards */
+.agl {
+  background: #fff;
+  padding: 24px 22px;
+  border-radius: 12px;
+  border-top: 4px solid var(--rs-red);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  min-height: 335px;
+}
+.agl:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.13);
+}
+.agl ul li {
+  transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+.agl ul li:hover {
+  transform: translateX(6px);
+  background-color: #fff3f4 !important;
+  border-color: var(--rs-red) !important;
+}
+
+/* RS Animated Feature & Stats Strip */
+.rs-stats-band {
+  background: linear-gradient(135deg, #16161a 0%, #2a1216 50%, #9e0e1d 100%);
+  color: #fff;
+  padding: 36px 0;
+  margin: 20px 0 36px;
+  position: relative;
+  overflow: hidden;
+}
+.rs-stats-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+.rs-stat-box {
+  text-align: center;
+  padding: 18px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.35s ease, background 0.35s ease;
+  margin-bottom: 12px;
+}
+.rs-stat-box:hover {
+  transform: translateY(-6px);
+  background: rgba(255, 255, 255, 0.13);
+}
+.rs-stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--rs-gold);
+  line-height: 1.2;
+}
+.rs-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  margin-top: 6px;
+  color: #f3f3f3;
+}
+
+/* RS Brochure Highlight Banner Card */
+.rs-brochure-cta {
+  background: linear-gradient(135deg, #ffffff 0%, #fff4f5 100%);
+  border: 2px solid rgba(211, 23, 42, 0.18);
+  border-left: 6px solid var(--rs-red);
+  border-radius: 12px;
+  padding: 22px 26px;
+  margin: 15px 0 30px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.rs-brochure-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(211, 23, 42, 0.15);
+}
+
+/* Ripple Buttons */
+.rm_btn,
+.rs-btn-primary,
+.rs-btn-dark {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+.rs-btn-primary {
+  background: linear-gradient(135deg, #e0172a, #a80d1d);
+  color: #fff !important;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.rs-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(211, 23, 42, 0.4);
+  color: #fff !important;
+}
+.rs-btn-dark {
+  background: #16161a;
+  color: #fff !important;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.rs-btn-dark:hover {
+  background: #30303a;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  color: var(--rs-gold) !important;
+}
+.rs-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: rsRippleAnim 0.6s linear;
+  pointer-events: none;
+}
+@keyframes rsRippleAnim {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* Product Left Sidebar & Brochure badge pulse */
+.futr_top img[src*="company-video.png"] {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  max-width: 165px;
+  margin: 0 auto;
+}
+.futr_top img[src*="company-video.png"]:hover {
+  transform: scale(1.09) rotate(-2deg);
+  filter: drop-shadow(0 12px 18px rgba(211, 23, 42, 0.35));
+}
+
+/* Floating Side Quick-Contact Dock */
+.rs-float-dock {
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rs-dock-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff !important;
+  font-size: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+  position: relative;
+  text-decoration: none !important;
+}
+.rs-dock-btn:hover {
+  transform: scale(1.13) translateX(-4px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+}
+.rs-dock-call {
+  background: linear-gradient(135deg, #d3172a, #9e0e1d);
+  animation: rsPulseRing 2.2s infinite;
+}
+.rs-dock-wa {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+}
+.rs-dock-pdf {
+  background: linear-gradient(135deg, #16161a, #3a3a45);
+}
+.rs-dock-mail {
+  background: linear-gradient(135deg, #0d6efd, #084298);
+}
+.rs-dock-top {
+  background: linear-gradient(135deg, #f5c542, #d99b00);
+  color: #16161a !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+}
+.rs-dock-top.rs-show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.rs-dock-btn::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: 58px;
+  background: #16161a;
+  color: #fff;
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(8px);
+  transition: all 0.22s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+.rs-dock-btn:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+@keyframes rsPulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(211, 23, 42, 0.6); }
+  70%  { box-shadow: 0 0 0 14px rgba(211, 23, 42, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(211, 23, 42, 0); }
+}
+
+/* Modernized Footer Contact Bar */
+.rs-footer-contact {
+  background: #16161a;
+  color: #e2e2e8;
+  padding: 16px 0;
+  font-size: 13px;
+  border-top: 3px solid var(--rs-red);
+}
+.rs-footer-contact a {
+  color: var(--rs-gold) !important;
+  font-weight: 600;
+}
+.rs-footer-contact i {
+  color: #ff4757;
+  margin-right: 6px;
+}
+.futr1 {
+  background: #101014 !important;
+  color: #c9c9d2 !important;
+  border-top: 1px solid #2b2b34 !important;
+  padding: 14px 0 !important;
+}
+.futr1 a {
+  color: var(--rs-gold) !important;
+}
+
+/* RS Logo floating badge glow on profile/contact */
+.rs-logo-badge {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(211, 23, 42, 0.26);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: rsFloatSlow 4.5s ease-in-out infinite;
+}
+.rs-logo-badge:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+@keyframes rsFloatSlow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+
+/* Contact Page Cards */
+.rs-contact-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  border-top: 4px solid var(--rs-red);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  height: 100%;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.rs-contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--rs-shadow-hover);
+}
+.rs-contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d3172a, #16161a);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+/* Responsive tweaks */
+@media (max-width: 767px) {
+  .rs-topbar-right {
+    text-align: left;
+    margin-top: 4px;
+  }
+  .rs-float-dock {
+    right: 10px;
+    bottom: 14px;
+    gap: 8px;
+  }
+  .rs-dock-btn {
+    width: 42px;
+    height: 42px;
+    font-size: 17px;
+  }
+  .rs-dock-btn::before {
+    display: none;
+  }
+  .nav-item {
+    padding: 10px 15px 0 15px !important;
+  }
+  .navbar-brand img {
+    max-height: 54px !important;
+  }
+}
+
+/* Highlight RS Model Code pills */
+.rs-model-pill {
+  display: inline-block;
+  background: #fff1f2;
+  color: #b31222;
+  border: 1px solid rgba(211, 23, 42, 0.3);
+  padding: 2px 9px;
+  border-radius: 4px;
+  font-weight: 700;
+}

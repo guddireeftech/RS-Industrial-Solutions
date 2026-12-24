@@ -1,0 +1,882 @@
+/*Business Enquiry Form css start*/
+
+.contact_us{width:400px;font-size:15px;color:#757575;line-height:19px; font-family: arial;}
+.contact_us h1{font-size:22px!important;color:#757575;font-weight:normal;margin:0 0 5px 0;float:none;padding:0; background:#FFF; font-family: arial; text-shadow:none!important}
+
+.cnt_eq{width:500px; float:left;}
+.cnt_eq DIV.bef{font-size:20px; color:#000!important; background:#ebebeb; padding:15px; border-radius:5px; box-shadow: 1px 1px 2px #ccc inset; margin:0px 0px 20px 0px;font-family: arial;}
+
+.cnt_eq DIV TEXTAREA{width:85%; border-radius:3px; border: 1px solid #c6c6c6; box-shadow: 1px 1px 5px #c6c6c6; font-family: arial;font-size: 14px;margin:0px 0px 10px 0px;resize: none;overflow: auto;}
+.cnt_eq DIV TEXTAREA.text_area{color:#333 !important; padding:2%;background:url(gifs/pen.png) no-repeat 5px 10px;padding:10px 36px}
+
+
+.cnt_eq INPUT{border:1px solid #c6c6c6; font-family:arial; font-size:14px; box-shadow: 1px 1px 5px #c6c6c6; padding:2%; margin:10px 0px 10px 0px; width:85%;color:#878787;}
+
+.cnt_eq INPUT.txtf{font-family:arial; font-size:14px; color:#333; background:url(gifs/email.png) no-repeat 5px 10px;padding:10px 35px}
+.cnt_eq INPUT.txtfa{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/email.png) no-repeat 5px 10px;padding:10px 35px}
+
+.cnt_eq INPUT.txtf_n{font-family:arial; font-size:14px; color:#333; background:url(gifs/name.png) no-repeat 5px 7px;padding:10px 35px}
+.cnt_eq INPUT.txtfa_n{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/name.png) no-repeat 5px 7px;padding:10px 35px}
+
+.cnt_eq INPUT.txtf_c{font-family:arial; font-size:14px; color:#333; background:url(gifs/country.png) no-repeat 5px 10px;padding:10px 35px}
+.cnt_eq INPUT.txtfa_c{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/country.png) no-repeat 5px 10px;padding:10px 35px}
+
+.cnt_eq #display_email INPUT.txtf_m{font-family:arial; font-size:14px; color:#000; background:url(gifs/mobile.png) no-repeat 5px 7px;padding:10px 35px;border-right:0px;box-shadow:1px 1px 5px #dad7d7}
+.cnt_eq #display_email INPUT.txtf_m_1 {border-left:0px;box-shadow:3px 0px 5px #dad7d7;color:#000;}
+#display_email > input{display:inline-block ;}
+.popup_enquiry INPUT.txtf_m{background: url(gifs/mobile.png) no-repeat 11px 3px;padding: 6px 35px 6px 39px;}.cnt_eq INPUT.txtfa_m{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/mobile.png) no-repeat 5px 7px;padding:10px 35px}
+
+
+.cnt_eq #cnt_chnge INPUT{box-shadow:0px 0px 0px 0px transparent;}
+
+
+
+
+/*<<<<<<<<< NEW CENTRALIZED ENQUIRY FORM START BY HIMANSHU>>>>>>>>>>>>>>>>>>*/
+
+.enq_button input {color: #fff !important; text-decoration:none; padding:16px 15px 15px 60px !important; display:block; background:#0cb609 url(gifs/send-bg.png) 20px 13px no-repeat; border-radius:5px !important; border:none !important;  /* box-shadow: inset 1px 1px 1px rgba(255,255,255,0.01), inset 0 0 35px rgba(0,0,0,0.4), 0 5px 5px -4px rgba(0,0,0,0.5); */text-shadow:1px 1px #026d00; webkit-transition: all 0.2s ease-out; -moz-transition: all 0.2s ease-out; -o-transition: all 0.2s ease-out; transition: all 0.2s ease-out;font-size:24px !important; text-transform:uppercase !important; width:270px !important; }
+
+.enq_button input:hover{color:#fff !important; background: #df6c10 url(gifs/send-bg.png) 24px 13px no-repeat; box-shadow:1px 1px 2px rgba(0,0,0,0.75); text-shadow:1px 1px #b84e00; webkit-transition: all 0.2s ease-out; -moz-transition: all 0.2s ease-out; -o-transition: all 0.2s ease-out; transition: all 0.2s ease-out; cursor:pointer}
+
+.enq_button input:active {position: relative; top:3px !important;  box-shadow: inset 0 1px 1px rgba(0,0,0,0.2), inset 0 0 2px rgba(0,0,0,0.2), 0 1px 1px rgba(255,255,255,0.2), inset 0 3px 3px rgba(0,0,0,0.2)}
+
+/*<<<<<<<<< NEW CENTRALIZED ENQUIRY FORM END BY HIMANSHU>>>>>>>>>>>>>>>>>>*/
+
+
+/*<<<<<<<<< OLD CENTRALIZED ENQUIRY FORM START >>>>>>>>>>>>>>>>>>*/
+/*.enq_button a { background: none repeat scroll 0 0 #185ac7;  border: 1px solid #dedede !important;  border-radius:5px !important;  color:#fff !important;  display: inline-block !important; font-family: arial !important;
+    font-size:14px;  margin-top: 5px; padding: 10px 10px; margin:10px 0px 0px 0px;  text-decoration: none; width:200px !important; text-align:center; box-shadow:4px 4px 5px 0px rgba(112, 112, 112, 0.55);transition:all 0.3s ease-in-out 0s}
+.enq_button a:hover{background:#c01111 !important;}
+.enq_button input {
+   background: none repeat scroll 0 0 #185ac7 !important;
+   border: 1px solid #dedede !important;
+   border-radius: 5px !important;
+   box-shadow: 4px 4px 5px 0 rgba(112, 112, 112, 0.55) !important;
+   color: #fff !important;
+   cursor: pointer;
+   display: inline-block !important;
+   font-family: arial !important;
+   font-size: 20px !important;
+   margin-top: 5px !important;
+   text-align: center !important;
+   text-decoration: none !important;
+   transition: all 0.3s ease-in-out 0s !important;
+   width: 200px !important;
+}*/
+/*<<<<<<<<< OLD CENTRALIZED ENQUIRY FORM END>>>>>>>>>>>>>>>>>>>>*/
+
+/*Business Enquiry Form css end*/
+
+
+/*Pop Up Enquiry Form css start*/
+
+
+.popup_enquiry {font-weight:normal; color: #414141;}
+.popup_enquiry .fp_btm{padding-bottom:20px}
+.popup_enquiry .p-hdng{font-size:16px; color:#B70000; text-align:left; font-family:Arial, Helvetica, sans-serif; font-weight:normal; padding:10px 0; line-height:20px; width:500px; min-height:20px}
+.popup_enquiry .p-namp{padding:10px 6px}
+.popup_enquiry .f_db{display:block}
+.smart-forms .select .arrow{z-index:100}
+.popup_enquiry .pop_formryt{width:402px !important; float:right; box-shadow:0 0 8px #e4e4e4; padding:8px 10px; border:solid 1px #D7D7D7;transition: all 0.2s linear 0s;}
+.popup_enquiry .pop_formryt:hover{box-shadow:0px 0px 10px #b1b1b1;}
+.popup_enquiry .bef{font-size:23px; color:#000!important; background-color:#d3ebf6; padding:6px;  margin:0px 0px 10px 0px; font-weight:bold; font-family: arial !important; text-shadow: 1px 1px 1px #FFF; line-height:27px !important}
+
+.popup_enquiry .prdc{width:500px; height:500px; border:2px dotted #dedede; text-align: center; vertical-align: middle; padding:0}
+
+
+
+.popup_enquiry DIV TEXTAREA{width:351px !important; border-radius:3px; border: 1px solid #c6c6c6; font-size: 14px;margin:0px 0px 6px 0px; overflow-y: auto; font-weight:normal !important; text-align: left !important; font-family: arial !important;}
+
+
+
+.popup_enquiry DIV TEXTAREA:focus, .popup_enquiry INPUT:focus {outline: 0px none; border: 1px solid rgba(123, 188, 234, 1); box-shadow: 1px 1px 5px #c5c5c5; /*box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.3) inset;*/}
+
+.popup_enquiry DIV TEXTAREA.text_area{color:#333 !important; padding:2%;background:url(gifs/pen.png) no-repeat 8px 10px;padding:13px 10px 10px 39px}
+
+
+.popup_enquiry INPUT{border:1px solid #c6c6c6; font-family:arial; font-size:14px;  padding:2%; margin:8px 0px; width:324px;color:#333; border-radius: 3px;font-weight:normal !important; text-align: left !important; font-family: arial !important; text-shadow:none !important}
+
+.popup_enquiry INPUT.txtf{font-family:arial; font-size:14px; color:#333; background:url(gifs/email.png) no-repeat 8px 13px;padding:13px 35px 13px 39px}
+.popup_enquiry INPUT.txtfa{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/email.png) no-repeat 8px 13px;padding:13px 35px 13px 39px}
+
+.popup_enquiry INPUT.txtf_n{font-family:arial; font-size:14px; color:#333; background:url(gifs/name.png) no-repeat 10px 9px;padding:13px 35px 13px 39px}
+.popup_enquiry INPUT.txtfa_n{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/name.png) no-repeat 10px 9px;padding:13px 35px 13px 39px}
+
+.popup_enquiry INPUT.txtf_c{font-family:arial; font-size:14px; color:#333; background:url(gifs/country.png) no-repeat 11px 13px;padding:13px 35px 13px 39px}
+.popup_enquiry INPUT.txtfa_c{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/country.png) no-repeat 11px 13px;padding:13px 35px 13px 39px}
+
+.popup_enquiry INPUT.txtf_m{font-family:arial; font-size:14px; color:#333; background:url(gifs/mobile.png) no-repeat 11px 8px;padding:13px 35px 13px 39px}
+.popup_enquiry INPUT.txtfa_m{font-family:arial; font-size:14px; color:#ccc; background:url(gifs/mobile.png) no-repeat 11px 8px;padding:13px 35px 13px 39px}
+
+.popup_enquiry input.snd_btn{color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,0.25); background-color:#d85f1a; *background-color:#d85f1a;background-image:-moz-linear-gradient(top,#f2891d,#d85f1a);background-image:-webkit-gradient(linear,0 0,0 100%,from(#f2891d),to(#d85f1a));background-image:-webkit-linear-gradient(top,#f2891d,#d85f1a);background-image:-o-linear-gradient(top,#f2891d,#d85f1a);background-image:linear-gradient(to bottom,#f2891d,#d85f1a);background-repeat:repeat-x;border-color:#d85f1a #d85f1a #387038;border-color:rgba(0,0,0,0.1) rgba(0,0,0,0.1) rgba(0,0,0,0.25);filter:progid:DXImageTransform.Microsoft.gradient(startColorstr='#ff0370de',endColorstr='#ff007fff',GradientType=0);filter:progid:DXImageTransform.Microsoft.gradient(enabled=false); cursor: pointer;
+   display: inline-block; font-family: arial;  font-size:25px;  text-align: center; width: 200px;  margin:10px auto; border-radius: 3px; text-align:center !important}
+.popup_enquiry input.snd_btn:active{box-shadow:0px 1px 0px #A64600; margin-top:11px}
+.popup_enquiry input.snd_btn:hover,.snd_btn:focus{color:#fff;background-color:#d85f1a;*background-color:#499249; cursor:pointer; }
+.popup_enquiry .cb{clear:both}
+
+
+.popup_enquiry .webste_nam a{color:#C00 !important; text-decoration:none !important; display:block; padding:8px 0 !important; font-family:Arial, Helvetica, sans-serif; !important; font-size:24px !important; font-weight:bold !important; text-align:left !important}
+.popup_enquiry .webste_nam a:hover{color:#000 !important; text-decoration:none !important}
+
+.popup_enquiry .thnk_txt{font-size:16px !important; line-height:21px !important; color:#222 !important; font-family:Arial, Helvetica, sans-serif !important}
+
+.popup_enquiry .imart_nam {color:#666 !important; margin-top:80px !important; font-family:Arial, Helvetica, sans-serif !important; text-align:center; padding:8px 0 !important; background:#F2F2F2 !important; display:block}
+.popup_enquiry .imart_nam a{color:#009 !important; text-decoration:none !important;}
+.popup_enquiry .imart_nam a:hover{color:#009 !important; text-decoration:none !important;}
+
+
+
+.popup_enquiry .pr {position: relative !important;left: 0px !important;}
+
+.clr5_p{color:#636363}
+.clr6_P{color:#a09d9d}
+.clr7_p{color:#2f2f2f}
+
+
+
+/*Pop Up Enquiry Form css end*/
+
+
+/*Popup Nice Modal CSS start*/
+.nicemodal-overlay{display:none; position:fixed; left:0; top:0;	overflow-y:auto; background-color:rgba(0,0,0, 0.7);z-index:99999999}
+.nicemodal-wrap-modal-content{display: none; padding:0 16px; box-shadow:0 3px 15px #333}
+.nicemodal-window{position:relative; display:none; background-color:#FFF; z-index:1111111111; background-position:center center;	background-repeat: no-repeat; background-image: url(gifs/loader.gif); background-opacity:0.2; background-size:40px; -webkit-border-radius:5px; -moz-border-radius:5px; border-radius:5px; -webkit-box-shadow:0px 0px 20px 0px rgba(0, 0, 0, 0.5); -moz-box-shadow:0px 0px 20px 0px rgba(0, 0, 0, 0.5); box-shadow:0px 0px 20px 0px rgba(0, 0, 0, 0.5);border:solid 1px #c1c1c1}
+
+.nicemodal-close-button{cursor: pointer;
+   background-image: url("gifs/btn-close-h.png");
+   background-size: 100% 100%;
+   background-repeat: no-repeat;
+   background-position: center center;
+   border: 0px none;
+   margin: 10px 10px 0px 0px;
+   width: 30px;
+   height: 30px;
+   position: absolute;
+   right: -23px;
+   top: -22px;
+   opacity: 1.6;
+   z-index: 111111;}
+.nicemodal-close-button:hover {background-image: url(gifs/btn-close-h.png);}
+.nicemodal-alert-message{background: #e74c3c; padding:10px;	margin:10px; -webkit-border-radius:3px;	-moz-border-radius:3px;	border-radius:3px; color:#FFF; font-size:14px; text-shadow: 0px 1px 0px rgba(0, 0, 0, 0.5); margin-top: 50px}
+
+/*Popup Nice Modal CSS end*/
+
+/*Tool tip for send sms start*/
+.small-sms-btn{position:relative}
+.small-sms-btn:hover{box-shadow:2px 2px 4px rgba(0,0,0,.4) !important;}
+.small-sms-btn:hover:before{position:absolute; content:"Send Free SMS"; width:85px;display:inline-block; color:#414141;background-color:rgba(0,132,255,.1); padding:3px 3px;text-align:center;font-size:11px;top:-40px; left:10px;box-shadow:-1px 1px 2px 1px rgba(0,0,0,.5); z-index:999;border-radius:5px;}
+.small-sms-btn:hover:after{position:absolute; content:""; border-top:4px solid rgba(0,132,255,.1); border-left:3px solid transparent; border-right:3px solid transparent;text-align:center;font-size:17px;top:-25px; left:20px; z-index:10000;}
+
+/*Tool tip for send sms end*/
+/* Flag Change*/
+
+
+.intl-tel-input .flag_ctry{width:16px;height:11px;background-image:url("cntry_flags.png");}
+.intl-tel-input .ae_ctry{background-position:-32px 0}
+.intl-tel-input .af_ctry{background-position:-48px 0}
+.intl-tel-input .ag_ctry{background-position:-64px 0}
+.intl-tel-input .ai_ctry{background-position:-80px 0}
+.intl-tel-input .al_ctry{background-position:-96px 0}
+.intl-tel-input .am_ctry{background-position:-112px 0}
+.intl-tel-input .ao_ctry{background-position:-128px 0}
+.intl-tel-input .ar_ctry{background-position:-144px 0}
+.intl-tel-input .as_ctry{background-position:-160px 0}
+.intl-tel-input .at_ctry{background-position:-176px 0}
+.intl-tel-input .au_ctry{background-position:-192px 0}
+.intl-tel-input .aw_ctry{background-position:-208px 0}
+.intl-tel-input .az_ctry{background-position:-224px 0}
+.intl-tel-input .ba_ctry{background-position:-240px 0}
+.intl-tel-input .bb_ctry{background-position:0 -11px}
+.intl-tel-input .bd_ctry{background-position:-16px -11px}
+.intl-tel-input .be_ctry{background-position:-32px -11px}
+.intl-tel-input .bf_ctry{background-position:-48px -11px}
+.intl-tel-input .bg_ctry{background-position:-64px -11px}
+.intl-tel-input .bh_ctry{background-position:-80px -11px}
+.intl-tel-input .bi_ctry{background-position:-96px -11px}
+.intl-tel-input .bj_ctry{background-position:-112px -11px}
+.intl-tel-input .bm_ctry{background-position:-128px -11px}
+.intl-tel-input .bn_ctry{background-position:-144px -11px}
+.intl-tel-input .bo_ctry{background-position:-160px -11px}
+.intl-tel-input .br_ctry{background-position:-176px -11px}
+.intl-tel-input .bs_ctry{background-position:-192px -11px}
+.intl-tel-input .bt_ctry{background-position:-208px -11px}
+.intl-tel-input .bw_ctry{background-position:-224px -11px}
+.intl-tel-input .by_ctry{background-position:-240px -11px}
+.intl-tel-input .bz_ctry{background-position:0 -22px}
+.intl-tel-input .ca_ctry{background-position:-16px -22px}
+.intl-tel-input .cd_ctry{background-position:-32px -22px}
+.intl-tel-input .cf_ctry{background-position:-48px -22px}
+.intl-tel-input .cg_ctry{background-position:-64px -22px}
+.intl-tel-input .ch_ctry{background-position:-80px -22px}
+.intl-tel-input .ci_ctry{background-position:-96px -22px}
+.intl-tel-input .ck_ctry{background-position:-112px -22px}
+.intl-tel-input .cl_ctry{background-position:-128px -22px}
+.intl-tel-input .cm_ctry{background-position:-144px -22px}
+.intl-tel-input .cn_ctry{background-position:-160px -22px}
+.intl-tel-input .co_ctry{background-position:-176px -22px}
+.intl-tel-input .cr_ctry{background-position:-192px -22px}
+.intl-tel-input .cu_ctry{background-position:-208px -22px}
+.intl-tel-input .cv_ctry{background-position:-224px -22px}
+.intl-tel-input .cy_ctry{background-position:0 -33px}
+.intl-tel-input .cz_ctry{background-position:-16px -33px}
+.intl-tel-input .de_ctry{background-position:-32px -33px}
+.intl-tel-input .dj_ctry{background-position:-48px -33px}
+.intl-tel-input .dk_ctry{background-position:-64px -33px}
+.intl-tel-input .dm_ctry{background-position:-80px -33px}
+.intl-tel-input .do_ctry{background-position:-96px -33px}
+.intl-tel-input .dz_ctry{background-position:-112px -33px}
+.intl-tel-input .ec_ctry{background-position:-128px -33px}
+.intl-tel-input .ee_ctry{background-position:-144px -33px}
+.intl-tel-input .eg_ctry{background-position:-160px -33px}
+.intl-tel-input .er_ctry{background-position:-176px -33px}
+.intl-tel-input .es_ctry{background-position:-192px -33px}
+.intl-tel-input .et_ctry{background-position:-208px -33px}
+.intl-tel-input .fi_ctry{background-position:-224px -33px}
+.intl-tel-input .fj_ctry{background-position:-240px -33px}
+.intl-tel-input .fk_ctry{background-position:0 -44px}
+.intl-tel-input .fm_ctry{background-position:-16px -44px}
+.intl-tel-input .fo_ctry{background-position:-32px -44px}
+.intl-tel-input .fr_ctry{background-position:-48px -44px}
+.intl-tel-input .ga_ctry{background-position:-64px -44px}
+.intl-tel-input .gd_ctry{background-position:-96px -44px}
+.intl-tel-input .ge_ctry{background-position:-112px -44px}
+.intl-tel-input .gf_ctry{background-position:-128px -44px}
+.intl-tel-input .gh_ctry{background-position:-144px -44px}
+.intl-tel-input .gi_ctry{background-position:-160px -44px}
+.intl-tel-input .gl_ctry{background-position:-176px -44px}
+.intl-tel-input .gm_ctry{background-position:-192px -44px}
+.intl-tel-input .gn_ctry{background-position:-208px -44px}
+.intl-tel-input .gp_ctry{background-position:-224px -44px}
+.intl-tel-input .gq_ctry{background-position:-240px -44px}
+.intl-tel-input .gr_ctry{background-position:0 -55px}
+.intl-tel-input .gt_ctry{background-position:-16px -55px}
+.intl-tel-input .gu_ctry{background-position:-32px -55px}
+.intl-tel-input .gw_ctry{background-position:-48px -55px}
+.intl-tel-input .gy_ctry{background-position:-64px -55px}
+.intl-tel-input .hk_ctry{background-position:-80px -55px}
+.intl-tel-input .hn_ctry{background-position:-96px -55px}
+.intl-tel-input .hr_ctry{background-position:-112px -55px}
+.intl-tel-input .ht_ctry{background-position:-128px -55px;margin-top:-5px!important}
+.intl-tel-input .hu_ctry{background-position:-144px -55px}
+.intl-tel-input .id_ctry{background-position:-160px -55px}
+.intl-tel-input .ie_ctry{background-position:-176px -55px}
+.intl-tel-input .il_ctry{background-position:-192px -55px}
+.intl-tel-input .in_ctry{background-position:-208px -55px}
+.intl-tel-input .io_ctry{background-position:-224px -55px}
+.intl-tel-input .iq_ctry{background-position:-240px -55px}
+.intl-tel-input .ir_ctry{background-position:0 -66px}
+.intl-tel-input .is_ctry{background-position:-16px -66px}
+.intl-tel-input .it_ctry{background-position:-32px -66px}
+.intl-tel-input .jm_ctry{background-position:-48px -66px}
+.intl-tel-input .jo_ctry{background-position:-64px -66px}
+.intl-tel-input .jp_ctry{background-position:-80px -66px}
+.intl-tel-input .ke_ctry{background-position:-96px -66px}
+.intl-tel-input .kg_ctry{background-position:-112px -66px}
+.intl-tel-input .kh_ctry{background-position:-128px -66px}
+.intl-tel-input .ki_ctry{background-position:-144px -66px}
+.intl-tel-input .km_ctry{background-position:-160px -66px}
+.intl-tel-input .kn_ctry{background-position:-176px -66px}
+.intl-tel-input .kp_ctry{background-position:-192px -66px}
+.intl-tel-input .kr_ctry{background-position:-208px -66px}
+.intl-tel-input .kw_ctry{background-position:-224px -66px}
+.intl-tel-input .ky_ctry{background-position:-240px -66px}
+.intl-tel-input .kz_ctry{background-position:0 -77px}
+.intl-tel-input .la_ctry{background-position:-16px -77px}
+.intl-tel-input .lb_ctry{background-position:-32px -77px}
+.intl-tel-input .lc_ctry{background-position:-48px -77px}
+.intl-tel-input .li_ctry{background-position:-64px -77px}
+.intl-tel-input .lk_ctry{background-position:-80px -77px}
+.intl-tel-input .lr_ctry{background-position:-96px -77px}
+.intl-tel-input .ls_ctry{background-position:-112px -77px}
+.intl-tel-input .lt_ctry{background-position:-128px -77px}
+.intl-tel-input .lu_ctry{background-position:-144px -77px}
+.intl-tel-input .lv_ctry{background-position:-160px -77px}
+.intl-tel-input .ly_ctry{background-position:-176px -77px}
+.intl-tel-input .ma_ctry{background-position:-192px -77px}
+.intl-tel-input .mc_ctry{background-position:-208px -77px}
+.intl-tel-input .md_ctry{background-position:-224px -77px}
+.intl-tel-input .me_ctry{background-position:-112px -154px;height:12px}
+.intl-tel-input .mg_ctry{background-position:0 -88px}
+.intl-tel-input .mh_ctry{background-position:-16px -88px}
+.intl-tel-input .mk_ctry{background-position:-32px -88px}
+.intl-tel-input .ml_ctry{background-position:-48px -88px}
+.intl-tel-input .mm_ctry{background-position:-64px -88px}
+.intl-tel-input .mn_ctry{background-position:-80px -88px}
+.intl-tel-input .mo_ctry{background-position:-96px -88px}
+.intl-tel-input .mp_ctry{background-position:-112px -88px}
+.intl-tel-input .mq_ctry{background-position:-128px -88px}
+.intl-tel-input .mr_ctry{background-position:-144px -88px}
+.intl-tel-input .ms_ctry{background-position:-160px -88px}
+.intl-tel-input .mt_ctry{background-position:-176px -88px}
+.intl-tel-input .mu_ctry{background-position:-192px -88px}
+.intl-tel-input .mv_ctry{background-position:-208px -88px}
+.intl-tel-input .mw_ctry{background-position:-224px -88px}
+.intl-tel-input .mx_ctry{background-position:-240px -88px}
+.intl-tel-input .my_ctry{background-position:0 -99px}
+.intl-tel-input .mz_ctry{background-position:-16px -99px}
+.intl-tel-input .na_ctry{background-position:-32px -99px}
+.intl-tel-input .nc_ctry{background-position:-48px -99px}
+.intl-tel-input .ne_ctry{background-position:-64px -99px}
+.intl-tel-input .nf_ctry{background-position:-80px -99px}
+.intl-tel-input .ng_ctry{background-position:-96px -99px}
+.intl-tel-input .ni_ctry{background-position:-112px -99px}
+.intl-tel-input .nl_ctry{background-position:-128px -99px}
+.intl-tel-input .sj_ctry,.intl-tel-input .bv_ctry{background-position:-144px -99px}
+.intl-tel-input .np_ctry{background-position:-160px -99px}
+.intl-tel-input .nr_ctry{background-position:-176px -99px}
+.intl-tel-input .nu_ctry{background-position:-192px -99px}
+.intl-tel-input .nz_ctry{background-position:-208px -99px}
+.intl-tel-input .om_ctry{background-position:-224px -99px}
+.intl-tel-input .pa_ctry{background-position:-240px -99px}
+.intl-tel-input .pe_ctry{background-position:0 -110px}
+.intl-tel-input .pf_ctry{background-position:-16px -110px}
+.intl-tel-input .pg_ctry{background-position:-32px -110px}
+.intl-tel-input .ph_ctry{background-position:-48px -110px}
+.intl-tel-input .pk_ctry{background-position:-64px -110px}
+.intl-tel-input .pl_ctry{background-position:-80px -110px}
+.intl-tel-input .pm_ctry{background-position:-96px -110px}
+.intl-tel-input .pr_ctry{background-position:-112px -110px}
+.intl-tel-input .ps_ctry{background-position:-128px -110px}
+.intl-tel-input .pt_ctry{background-position:-144px -110px}
+.intl-tel-input .pw_ctry{background-position:-160px -110px}
+.intl-tel-input .py_ctry{background-position:-176px -110px}
+.intl-tel-input .qa_ctry{background-position:-192px -110px}
+.intl-tel-input .re_ctry{background-position:-208px -110px}
+.intl-tel-input .ro_ctry{background-position:-224px -110px}
+.intl-tel-input .rs_ctry{background-position:-240px -110px}
+.intl-tel-input .ru_ctry{background-position:0 -121px}
+.intl-tel-input .rw_ctry{background-position:-16px -121px}
+.intl-tel-input .sa_ctry{background-position:-32px -121px}
+.intl-tel-input .sb_ctry{background-position:-48px -121px}
+.intl-tel-input .sc_ctry{background-position:-64px -121px}
+.intl-tel-input .sd_ctry{background-position:-80px -121px}
+.intl-tel-input .se_ctry{background-position:-96px -121px}
+.intl-tel-input .sg_ctry{background-position:-112px -121px}
+.intl-tel-input .sh_ctry{background-position:-128px -121px}
+.intl-tel-input .si_ctry{background-position:-144px -121px}
+.intl-tel-input .sk_ctry{background-position:-160px -121px}
+.intl-tel-input .sl_ctry{background-position:-176px -121px}
+.intl-tel-input .sm_ctry{background-position:-192px -121px}
+.intl-tel-input .sn_ctry{background-position:-208px -121px}
+.intl-tel-input .so_ctry{background-position:-224px -121px}
+.intl-tel-input .sr_ctry{background-position:-240px -121px}
+.intl-tel-input .ss_ctry{background-position:0 -132px}
+.intl-tel-input .st_ctry{background-position:-16px -132px}
+.intl-tel-input .sv_ctry{background-position:-32px -132px}
+.intl-tel-input .sy_ctry{background-position:-64px -132px}
+.intl-tel-input .sz_ctry{background-position:-80px -132px}
+.intl-tel-input .tc_ctry{background-position:-96px -132px}
+.intl-tel-input .td_ctry{background-position:-112px -132px}
+.intl-tel-input .tg_ctry{background-position:-128px -132px}
+.intl-tel-input .th_ctry{background-position:-144px -132px}
+.intl-tel-input .tj_ctry{background-position:-160px -132px}
+.intl-tel-input .tk_ctry{background-position:-176px -132px}
+.intl-tel-input .tl_ctry{background-position:-192px -132px}
+.intl-tel-input .tm_ctry{background-position:-208px -132px}
+.intl-tel-input .tn_ctry{background-position:-224px -132px}
+.intl-tel-input .to_ctry{background-position:-240px -132px}
+.intl-tel-input .tr_ctry{background-position:0 -143px}
+.intl-tel-input .tt_ctry{background-position:-16px -143px}
+.intl-tel-input .tv_ctry{background-position:-32px -143px}
+.intl-tel-input .tw_ctry{background-position:-48px -143px}
+.intl-tel-input .tz_ctry{background-position:-64px -143px}
+.intl-tel-input .ua_ctry{background-position:-80px -143px}
+.intl-tel-input .ug_ctry{background-position:-96px -143px}
+.intl-tel-input .us_ctry{background-position:-112px -143px}
+.intl-tel-input .uy_ctry{background-position:-128px -143px}
+.intl-tel-input .uz_ctry{background-position:-144px -143px}
+.intl-tel-input .va_ctry{background-position:-160px -143px}
+.intl-tel-input .vc_ctry{background-position:-176px -143px}
+.intl-tel-input .ve_ctry{background-position:-192px -143px}
+.intl-tel-input .vg_ctry{background-position:-208px -143px}
+.intl-tel-input .vi_ctry{background-position:-224px -143px}
+.intl-tel-input .vn_ctry{background-position:-240px -143px}
+.intl-tel-input .vu_ctry{background-position:0 -154px}
+.intl-tel-input .wf_ctry{background-position:-16px -154px}
+.intl-tel-input .ws_ctry{background-position:-32px -154px}
+.intl-tel-input .ye_ctry{background-position:-48px -154px}
+.intl-tel-input .yu_ctry{background-position:-129px -154px}
+.intl-tel-input .za_ctry{background-position:-64px -154px}
+.intl-tel-input .zm_ctry{background-position:-80px -154px}
+.intl-tel-input .zw_ctry{background-position:-96px -154px}
+.intl-tel-input .gs_ctry{background-position:-144px -154px}
+.intl-tel-input .pn_ctry{background-position:-160px -154px}
+.intl-tel-input .eh_ctry{background-position:-176px -154px}
+.intl-tel-input .tf_ctry{background-position:-192px -154px}
+.intl-tel-input .yt_ctry{background-position:-208px -154px}
+.intl-tel-input .cc_ctry{background-position:-240px -154px}
+.intl-tel-input .cx_ctry{background-position:0 -165px}
+.intl-tel-input .an_ctry{background-position:-16px -165px}
+.intl-tel-input .cs_ctry{background-position:-32px -165px}
+.intl-tel-input .um_ctry{background-position:-64px -165px}
+.intl-tel-input .hm_ctry{background-position:-80px -165px}
+.intl-tel-input .aq_ctry{background-position:-96px -165px}
+.intl-tel-input .ad_ctry{background-position:-16px 0}
+.intl-tel-input .uk_ctry {background-position: -80px -44px;}
+.intl-tel-input .no_ctry {background-position: -48px -165px;}
+.intl-tel-input{position:relative;display:inline-block}
+.intl-tel-input .hide_ctry{display:none}
+.intl-tel-input .v-hide_ctry{visibility:hidden;border:1px red solid}
+.intl-tel-input input,.intl-tel-input input[type=text],.intl-tel-input input[type=tel]{position:relative;z-index:0;margin-top:0 ;margin-bottom:0 !important;padding-left:47px;margin-left:0}
+.intl-tel-input .flag-dropdown{position:absolute;top:0;bottom:0;padding:1px;background-color:rgba(0,0,0,0.05);}
+.intl-tel-input .flag-dropdown:hover{cursor:pointer}
+.intl-tel-input .flag-dropdown:hover .selected-flag{background-color:rgba(0,0,0,0.05); border-radius:5px 0 0 5px;}
+.intl-tel-input input[disabled]+.flag-dropdown:hover{cursor:default}
+.intl-tel-input input[disabled]+.flag-dropdown:hover .selected-flag{background-color:transparent}
+.intl-tel-input .selected-flag{z-index:1;position:relative;width:38px;height:100%;padding:0 0 0 8px}
+.intl-tel-input .selected-flag .flag_ctry{position:absolute;top:50%;margin-top:-5px}
+.intl-tel-input .selected-flag .arrow_ctry{position:relative;top:50%;margin-top:-2px;left:20px;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #555}
+.intl-tel-input .selected-flag .arrow_ctry.up_ctry{border-top:none;border-bottom:4px solid #555}
+.intl-tel-input .country-list{list-style:none;position:absolute;z-index:2;padding:0;margin:0 0 0 -1px;box-shadow:1px 1px 4px rgba(0,0,0,0.2);background-color:white;border:1px solid #CCC;width:246px;max-height:200px;overflow-y:scroll;font-size:14px}
+.intl-tel-input .country-list .flag_ctry{display:inline-block}
+.intl-tel-input .country-list .divider_ctry{padding-bottom:5px;margin-bottom:5px;border-bottom:1px solid #CCC}
+.intl-tel-input .country-list .country_ctry{padding:10px 1px 5px 10px}
+.intl-tel-input .country-list .country_ctry .dial-code_crty{color:#999}
+.intl-tel-input .country-list .country_ctry.highlight_ctry{background-color:rgba(0,0,0,0.05)}
+.intl-tel-input .country-list .flag_ctry,.intl-tel-input .country-list .country-name{margin-right:6px}
+.m41_p .intl-tel-input .country-list{width: 321px;font-size: 14px;}
+.flag-dropdown{color:#000;}
+
+/* Flag change done*/
+
+/* New SMS PopUP */
+/* CSS Reset for SMS Pop-Up */
+
+
+.cwsSmsPup *{
+	margin:0;
+	padding:0;
+	box-sizing:border-box;
+	line-height:30px !important;
+	border:none;
+	text-align:left;
+	font-size:14px;	
+}
+.cwsSmsPup{
+	width:100%;
+	height:100%;
+	position:fixed;
+	background-color:rgba(0,0,0,.65);
+	top:0;
+	left:0;
+	z-index:9999999;
+	display:none;
+}
+.cwsSmsPup form.cwsSmsFrm{
+	width:290px;
+	height:400px;
+	position:absolute;	
+	left:0;
+	right:0;
+	top:0;
+	bottom:0;
+	margin:auto;	
+	z-index:10000001;
+}
+.cwsSmsPup form.cwsSmsFrm p.cwsCloseBtn{
+	width:16px;
+	height:16px;
+	padding:0 0 0 5px;
+	background-color:#414141;
+	color:#fff;
+	border-radius:50%;
+	position:absolute;		
+	right:0;
+	top:0;
+	z-index:10000002;
+	font-weight:bold;
+	line-height:15px !important;
+	margin-top:4px;
+	margin-right:4px;
+	cursor:pointer;
+	font-size:11px;
+}
+.cwsSmsPup form.cwsSmsFrm fieldset{	
+	position:relative;		
+}
+.cwsSmsPup form.cwsSmsFrm legend{
+	width:100%;
+	height:50px;	
+	padding:10px 20px 10px 80px;
+	background:#249f5b url(images/smsPupIcon.png) no-repeat 30px center;
+	font-size:18px;
+	text-transform:uppercase;
+	font-weight:normal;
+	color:#fff;
+	border-radius:15px 15px 0 0;
+	box-shadow:0px 3px 3px rgba(0,0,0,.3);	
+	position:absolute;
+	z-index:5;
+}
+.cwsSmsPup form.cwsSmsFrm legend:after{	
+	position:absolute;
+	content:"";
+	width:0;
+	border-top:20px solid #249f5b;
+	border-left:25px solid transparent;
+	border-right:25px solid transparent;
+	bottom:-14px;
+	right:0px;
+	left:0;
+	margin:0 auto;
+	z-index:3;
+}
+.cwsSmsPup form.cwsSmsFrm legend:before{	
+	position:absolute;
+	content:"";
+	width:9px;
+	height:14px;	
+	bottom:-7px;
+	right:0px;
+	left:0;
+	margin:0 auto;
+	border-radius:50%;
+	box-shadow:0px 6px 5px rgba(0,0,0,.4);
+	z-index:1;
+	background-color:transparent;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp {	
+	width:284px;
+	margin:0 auto;
+	background-color:#e2e2e2;
+	padding:15px 0 25px;	
+	border-radius:0px 0px 10px 10px;
+	margin-top:40px;
+	border:1px solid #b8b8b8;	
+	box-shadow:0px 2px 3px rgba(0,0,0,.3);
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput{	
+	width:284px;
+	height:46px;	
+	margin-top:20px;
+	position:relative;
+	z-index:2;	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput i.cwsSmsTxtArrow:after{
+	position:absolute;		
+	border-top:8px solid #fff;
+	border-right:10px solid transparent;
+	top:-8px;
+	left:-1px;
+	content:"";	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput:after, .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput:before{		
+	top:0px;
+	bottom:0;
+	margin:auto 0;
+	position:absolute;
+	content:"";	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput:after{	
+	width:28px;
+	height:28px;
+	background:#999999 url(images/text-icon.png) no-repeat center center;	
+	left:13px;
+	border-radius:50%;	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput:before{	
+	width:0px;
+	height:0px;	
+	left:40px;
+	border-left:7px solid transparent;	
+	border-top:5px solid transparent;	
+	border-bottom:5px solid transparent;	
+	z-index:10;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsIputFocus:before{	
+	border-left:7px solid #ffc000;		
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsIputWrngFocus:before{	
+	border-left:7px solid #A7282B;		
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsIputWritFocus:before{	
+	border-left:7px solid #0cb609;		
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsIputFocus:after{		
+	background-color:#ffc000;	
+	border-radius:2px;	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsIputWrngFocus:after{		
+	background-color:#A7282B;	
+	border-radius:2px;	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsIputWritFocus:after{		
+	background-color:#0cb609;	
+	border-radius:2px;	
+}
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsNamGrp:after{	
+	background-image:url(images/name-icon.png);		
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsMblGrp:after{	
+	background-image:url(images/mobile-icon.png);		
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsIput.cwsSmsTxtGrp{	
+	height:100px;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input, .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp textarea{	
+	position:absolute;
+	top:0;
+	right:15px;
+	width:220px;
+	height:46px;
+	border-radius:2px;
+	padding:15px 10px 8px;
+	display:block;
+	background-color:transparent;
+	border:1px solid #ccc;
+	font-weight:normal;
+	color:#525252;
+	font-size:14px;
+   	-webkit-transition: all 0.4s ease;
+    -moz-transition: all 0.4s ease;
+    -o-transition: all 0.4s ease;
+    transition: all 0.4s ease;
+	margin:0;
+	box-shadow:none;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input.cwsSmsFlag, .intl-tel-input .selected-flag .flag{	
+	
+	-webkit-transition: none;
+    -moz-transition: none;
+    -o-transition:none;
+    transition: none;
+} 
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input:focus, .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp textarea:focus{	
+	box-shadow:1px 1px 3px rgba(0,0,0,.2);
+	outline:none;
+} 
+
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input.cwsSmsMblGrp{	
+	position:relative;
+	z-index:10;
+} 
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp .cwsSmsSubmitBtn{		
+	margin-top:20px;
+	position:relative;
+	width:180px;
+	height:50px;
+	right:40px;
+	float:right;
+	text-align:center;
+	padding:10px; 
+	text-transform:uppercase;
+	font-weight:bold;
+	color:#fff;	
+	font-size:19px;
+	background-color:#e48100;
+	text-shadow:0 0 22px #d04602;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp .cwsSmsSubmitBtn:hover{		
+	
+	
+	box-shadow:2px 2px 8px #000;
+}
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp:after{		
+	content:"";
+	position:absolute;
+	width:190px;
+	height:60px;	
+	background-color:transparent;	
+	bottom:20px;
+	z-index:1;
+	right:0;
+	left:5px; 
+	margin:0 auto;
+	
+}
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp.visNon:after{		
+	display:none;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp textarea{		
+	height:100px;	
+	resize:none;
+	line-height:20px;
+} 
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsSpn{
+	position:relative;
+	display:block;
+	} 
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsSpn:after, .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsSpn:before{
+	position:absolute;
+	content:"";
+	right:15px;
+	width:220px;
+	padding-left:10px;
+	z-index:-1;
+	font-weight:normal;
+	border-radius:2px;
+	box-sizing: border-box;
+	}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp p.cwsSmsMblGrp span.cwsSmsSpn:after{
+	width:150px;
+	}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsSpn:after{
+	-webkit-transition: all 0.2s ease;
+    -moz-transition: all 0.2s ease;
+    -o-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+	top:8px;
+	color:#c2c2c2;	
+	}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsSpn:before{	
+	top:0px;	
+	background-color:#fff;	
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsTxtSpan:before{	
+	height:100px;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsInputSpan:before{	
+	height:46px;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsTxtSpan:after{		
+	content:"Describe Your Requirement";	
+	top:10px;	
+}
+/* .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsNamSpan:after{		
+	content:"Enter Your Name";		
+} 
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsMblSpan:after{		
+	content:"Enter Your  Number";		
+}  */
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsMblSpan.text-focused:after{
+	width:190px;
+}
+/* .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsEmailSpan:after{               
+        content:"Enter Your Email";            
+}  */
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsEmailSpan.text-focused:after{
+        width:190px;
+}  
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsTxtSpan.text-focused:after, .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsInputSpan.text-focused:after{			
+	top:-4px;
+	color:#c2c2c2;
+	font-size:11px;	
+	font-weight:normal;	
+	text-align:center;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsInputSpan.cwsSmsMblSpan.text-focused:after{		
+	text-align:left;
+}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp span.cwsSmsInputSpan.cwsSmsEmailSpan.text-focused:after{          
+        text-align:left;
+}
+select.cwsSmsSelectCon{
+	position:absolute;
+	top:0;
+	right:158px;
+	width:70px;
+	height:46px;
+	border:1px solid rgba(0,0,0,.2);
+}
+
+
+span.errorNote{	
+	color:red;
+	position:absolute;
+	bottom:-23px;
+	font-size:10px;
+	left:50px;
+	display:none;
+}
+
+
+/* Demo for flag */
+.hide {
+  display: none; }
+
+pre {
+  margin: 0 !important;
+  display: inline-block; }
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string,
+.token.variable {
+  background: none; }
+
+.cwsDemoFlag input.cwsSmsFlag{  
+	padding-top:10px !important;  
+	left:49px;	
+	
+}
+.cwsDemoFlag input.cwsSmsFlag.mNew{  
+	padding-top:14px !important;  
+	
+}
+  .cwsDemoFlag input.cwsSmsFlag[disabled], .cwsDemoFlag button[disabled] {
+    background-color: #eee; }
+
+.cwsDemoFlag input.cwsSmsFlag, .cwsDemoFlag select {
+  border: 1px solid #00f;
+  width: 250px; }
+
+::-webkit-input-placeholder {
+  color: #BBB; }
+
+::-moz-placeholder {
+  /* Firefox 19+ */
+  color: #BBB;
+  opacity: 1; }
+
+:-ms-input-placeholder {
+  color: #BBB; }
+
+
+
+#result {
+  margin-bottom: 100px; }
+
+/* End of Flag */
+.clearSolve{
+	clear:both;
+}
+.cwsSmsPup .intl-tel-input{position:absolute;padding-right:10px;}
+.cwsSmsPup .intl-tel-input .flag-dropdown {top: 0px;left:50px;height:46px;}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input.cwsSmsFlag{padding-left:38px;width:98px; border-right:none; border-radius:2px 0 0 2px;}
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input.cwsSmsMblInput{width:153px; border-left:none;padding-left:10px; border-radius:0 2px 2px 0;z-index:4;}
+.cwsSmsPup .intl-tel-input .flag-dropdown:hover .selected-flag {border-radius: 2px 0 0 2px;}
+
+.cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input.cwsSmsMblInput:focus, .cwsSmsPup form.cwsSmsFrm .cwsSmsFrmGrp input.cwsSmsFlag:focus{	
+	box-shadow:0px 0px 0px rgba(0,0,0,0);
+	outline:none;
+} 
+.cwsSmsPup .intl-tel-input ul.country-list{width:220px !important;}
+.cnt_eq #display_name INPUT.txtf_n {
+    font-family: arial;
+    font-size: 14px;
+    color: #333;
+    background: url(gifs/name.png) no-repeat 5px 9px;
+    padding: 10px 36px;
+    height: 21px;
+    margin-bottom:0px;
+}
+/* CWS SMSPopUp END */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none){
+#change_email .footerPopupPhone.footerPopupPhone_india{margin-left:-6px;top:-16px}
+.intl-tel-input .cwsSmsFlag.cnty_isd.mNew.m_new_new{width:0px;}
+}
+input:focus, input.form-control:focus {
+
+    outline:none !important;
+    outline-width: 0 !important;
+    box-shadow: none;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+}
+TEXTAREA:focus, TEXTAREA.form-control:focus {
+
+    outline:none !important;
+    outline-width: 0 !important;
+    box-shadow: none;
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+}
+.othercntyflg #cnt_chnge input{width:90.1% !important;}
