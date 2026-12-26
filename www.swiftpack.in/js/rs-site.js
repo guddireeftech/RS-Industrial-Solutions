@@ -13,15 +13,9 @@
   document.documentElement.classList.add("rs-js");
 
   var MOBILE_Q = "(max-width: 991px)";
-  function isMobile() { return window.matchMedia(MOBILE_Q).matches; }
-
-  /* Temporary site-wide link lock: keep every page as a read-only preview. */
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest ? event.target.closest("a") : null;
-    if (link) {
-      event.preventDefault();
-    }
-  }, true);
+  function isMobile() {
+    return window.matchMedia(MOBILE_Q).matches;
+  }
 
   /* ---------------- 1) Header dropdowns / megamenu ---------------- */
   function initNav() {
@@ -31,21 +25,37 @@
     /* Highlight the current section (legacy pages hardcode "Home" as active
        on every page). Product detail pages fall back to "Products". */
     try {
-      var page = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      var page = (
+        window.location.pathname.split("/").pop() || "index.html"
+      ).toLowerCase();
       var matched = null;
-      Array.prototype.forEach.call(header.querySelectorAll(".navbar-nav > li > a"), function (a) {
-        var href = (a.getAttribute("href") || "").split("#")[0].split("/").pop().toLowerCase();
-        if (href === page && !matched) matched = a.parentNode;
-      });
+      Array.prototype.forEach.call(
+        header.querySelectorAll(".navbar-nav > li > a"),
+        function (a) {
+          var href = (a.getAttribute("href") || "")
+            .split("#")[0]
+            .split("/")
+            .pop()
+            .toLowerCase();
+          if (href === page && !matched) matched = a.parentNode;
+        },
+      );
       if (!matched) {
-        var prodLink = header.querySelector('.navbar-nav > li > a[href*="products.html"]');
+        var prodLink = header.querySelector(
+          '.navbar-nav > li > a[href*="products.html"]',
+        );
         if (prodLink) matched = prodLink.parentNode;
       }
-      Array.prototype.forEach.call(header.querySelectorAll(".navbar-nav > li.active"), function (li) {
-        li.classList.remove("active");
-      });
+      Array.prototype.forEach.call(
+        header.querySelectorAll(".navbar-nav > li.active"),
+        function (li) {
+          li.classList.remove("active");
+        },
+      );
       if (matched) matched.classList.add("active");
-    } catch (err) { /* non-fatal */ }
+    } catch (err) {
+      /* non-fatal */
+    }
 
     /* Mobile hamburger (custom, works even where Bootstrap's JS is dead) */
     var toggleBtn = header.querySelector(".navbar-toggle");
@@ -88,7 +98,8 @@
       }
       function scheduleClose() {
         hoverTimer = setTimeout(function () {
-          if (Date.now() - lastTouchAt < 900) return; /* just opened by a touch tap — keep it open */
+          if (Date.now() - lastTouchAt < 900)
+            return; /* just opened by a touch tap — keep it open */
           li.classList.remove("rs-open");
           link.setAttribute("aria-expanded", "false");
         }, 160);
@@ -124,7 +135,9 @@
         /* else: menu already open — let the click follow the link */
       });
       /* Keyboard: open on focus into the dropdown, close on focus-out end */
-      li.addEventListener("focusin", function () { if (!isMobile()) openThis(); });
+      li.addEventListener("focusin", function () {
+        if (!isMobile()) openThis();
+      });
       li.addEventListener("focusout", function (e) {
         if (!li.contains(e.relatedTarget)) {
           li.classList.remove("rs-open");
@@ -132,17 +145,24 @@
         }
       });
       /* Desktop hover intent */
-      li.addEventListener("mouseenter", function () { if (!isMobile() && Date.now() - lastTouchAt > 600) openThis(); });
-      li.addEventListener("mouseleave", function () { if (!isMobile()) scheduleClose(); });
+      li.addEventListener("mouseenter", function () {
+        if (!isMobile() && Date.now() - lastTouchAt > 600) openThis();
+      });
+      li.addEventListener("mouseleave", function () {
+        if (!isMobile()) scheduleClose();
+      });
     });
 
     function closeAllDropdowns(scope, except) {
-      Array.prototype.forEach.call(scope.querySelectorAll(".dropdown.rs-open"), function (li) {
-        if (li === except) return;
-        li.classList.remove("rs-open");
-        var l = li.querySelector(".dropdown-toggle");
-        if (l) l.setAttribute("aria-expanded", "false");
-      });
+      Array.prototype.forEach.call(
+        scope.querySelectorAll(".dropdown.rs-open"),
+        function (li) {
+          if (li === except) return;
+          li.classList.remove("rs-open");
+          var l = li.querySelector(".dropdown-toggle");
+          if (l) l.setAttribute("aria-expanded", "false");
+        },
+      );
     }
 
     document.addEventListener("click", function (e) {
@@ -161,7 +181,9 @@
           closeAllDropdowns(header);
           if (collapseEl) collapseEl.classList.remove("rs-open");
         })
-      : window.addEventListener("resize", function () { if (!isMobile()) closeAllDropdowns(header); });
+      : window.addEventListener("resize", function () {
+          if (!isMobile()) closeAllDropdowns(header);
+        });
   }
 
   /* ---------------- 2) Scroll progress + sticky header ---------------- */
@@ -177,15 +199,25 @@
     var ticking = false;
     function onScroll() {
       var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-      var max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+      var max = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1,
+      );
       bar.style.width = Math.min(100, Math.max(0, (y / max) * 100)) + "%";
       if (header) header.classList.toggle("rs-scrolled", y > 40);
       if (backTop) backTop.classList.toggle("rs-show", y > 280);
       ticking = false;
     }
-    window.addEventListener("scroll", function () {
-      if (!ticking) { ticking = true; window.requestAnimationFrame(onScroll); }
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onScroll);
+        }
+      },
+      { passive: true },
+    );
     onScroll();
     return { backTop: backTop };
   }
@@ -198,39 +230,55 @@
     dock.id = "rs-float-dock";
     dock.innerHTML =
       '<a href="tel:+919582878796" class="rs-dock-btn rs-dock-call" data-tooltip="Call: 9582878796" aria-label="Call RS Industrial Solutions"><i class="fa fa-phone"></i></a>' +
-      '<a href="https://wa.me/919582878796?text=' + encodeURIComponent("Hello RS Industrial Solutions, I am interested in your packaging machines.") + '" target="_blank" rel="noopener" class="rs-dock-btn rs-dock-wa" data-tooltip="WhatsApp Us" aria-label="WhatsApp RS Industrial Solutions"><i class="fa fa-whatsapp"></i></a>' +
+      '<a href="https://wa.me/919582878796?text=' +
+      encodeURIComponent(
+        "Hello RS Industrial Solutions, I am interested in your packaging machines.",
+      ) +
+      '" target="_blank" rel="noopener" class="rs-dock-btn rs-dock-wa" data-tooltip="WhatsApp Us" aria-label="WhatsApp RS Industrial Solutions"><i class="fa fa-whatsapp"></i></a>' +
       '<a href="brochure.pdf" target="_blank" rel="noopener" class="rs-dock-btn rs-dock-pdf" data-tooltip="Download Brochure" aria-label="Download brochure PDF"><i class="fa fa-file-pdf-o"></i></a>' +
       '<a href="mailto:rsindustrialsolutions@gmail.com" class="rs-dock-btn rs-dock-mail" data-tooltip="Email Us" aria-label="Email RS Industrial Solutions"><i class="fa fa-envelope"></i></a>' +
       '<a href="#top" id="rs-back-top" class="rs-dock-btn rs-dock-top" data-tooltip="Back to Top" aria-label="Back to top"><i class="fa fa-arrow-up"></i></a>';
     document.body.appendChild(dock);
     var btn = document.getElementById("rs-back-top");
-    if (btn) btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    if (btn)
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
   }
 
   /* ---------------- 4) Scroll reveal ---------------- */
   function initReveal() {
-    var selectors = ".agl,.our-prod-imgb,.pro-cat,.ins-det,.rs-card,.rs-prod,.rs-ind,.rs-action,.rs-step,.rs-brochure,.rs-stat,.rs-enquiry-grid,.rs-half";
+    var selectors =
+      ".agl,.our-prod-imgb,.pro-cat,.ins-det,.rs-card,.rs-prod,.rs-ind,.rs-action,.rs-step,.rs-brochure,.rs-stat,.rs-enquiry-grid,.rs-half";
     var els = document.querySelectorAll(selectors);
     Array.prototype.forEach.call(els, function (el, i) {
       if (!el.classList.contains("rs-reveal")) {
         el.classList.add("rs-reveal");
-        el.style.transitionDelay = ((i % 4) * 70) + "ms";
+        el.style.transitionDelay = (i % 4) * 70 + "ms";
       }
     });
     var all = document.querySelectorAll(".rs-reveal");
     if (!("IntersectionObserver" in window)) {
-      Array.prototype.forEach.call(all, function (el) { el.classList.add("rs-visible"); });
+      Array.prototype.forEach.call(all, function (el) {
+        el.classList.add("rs-visible");
+      });
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("rs-visible"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
-    Array.prototype.forEach.call(all, function (el) { io.observe(el); });
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("rs-visible");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+    );
+    Array.prototype.forEach.call(all, function (el) {
+      io.observe(el);
+    });
   }
 
   /* ---------------- 5) Animated counters ---------------- */
@@ -238,7 +286,8 @@
     var target = parseInt(el.getAttribute("data-count"), 10);
     if (isNaN(target)) return;
     var suffix = el.getAttribute("data-suffix") || "";
-    var dur = 1400, start = null;
+    var dur = 1400,
+      start = null;
     function step(ts) {
       if (!start) start = ts;
       var p = Math.min((ts - start) / dur, 1);
@@ -256,28 +305,40 @@
       Array.prototype.forEach.call(counters, animateCounter);
       return;
     }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { animateCounter(en.target); io.unobserve(en.target); }
-      });
-    }, { threshold: 0.35 });
-    Array.prototype.forEach.call(counters, function (el) { io.observe(el); });
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            animateCounter(en.target);
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.35 },
+    );
+    Array.prototype.forEach.call(counters, function (el) {
+      io.observe(el);
+    });
   }
 
   /* ---------------- 6) Button ripple ---------------- */
   function initRipple() {
     document.addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest(".rs-btn,.rm_btn,.rs-pd-details,.rs-pd-enq") : null;
+      var btn = e.target.closest
+        ? e.target.closest(".rs-btn,.rm_btn,.rs-pd-details,.rs-pd-enq")
+        : null;
       if (!btn) return;
       var rect = btn.getBoundingClientRect();
       var rip = document.createElement("span");
       rip.className = "rs-ripple";
       var size = Math.max(rect.width, rect.height);
       rip.style.width = rip.style.height = size + "px";
-      rip.style.left = (e.clientX - rect.left - size / 2) + "px";
-      rip.style.top = (e.clientY - rect.top - size / 2) + "px";
+      rip.style.left = e.clientX - rect.left - size / 2 + "px";
+      rip.style.top = e.clientY - rect.top - size / 2 + "px";
       btn.appendChild(rip);
-      setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 650);
+      setTimeout(function () {
+        if (rip.parentNode) rip.parentNode.removeChild(rip);
+      }, 650);
     });
   }
 
@@ -291,7 +352,9 @@
     var cards = grid.querySelectorAll(".rs-prod");
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
-        buttons.forEach(function (b) { b.classList.remove("active"); });
+        buttons.forEach(function (b) {
+          b.classList.remove("active");
+        });
         btn.classList.add("active");
         var f = btn.getAttribute("data-filter");
         var shown = 0;
@@ -300,7 +363,9 @@
           card.classList.toggle("hide", !show);
           if (show) shown++;
         });
-        if (countEl) countEl.textContent = "Showing " + shown + " of " + cards.length + " product categories";
+        if (countEl)
+          countEl.textContent =
+            "Showing " + shown + " of " + cards.length + " product categories";
       });
     });
   }
@@ -309,58 +374,108 @@
   function initEnquiry() {
     var form = document.getElementById("rs-enquiry-form");
     if (!form) return;
-    function field(id) { return document.getElementById(id); }
+    function field(id) {
+      return document.getElementById(id);
+    }
     function setValid(input, ok) {
       var wrap = input.closest(".rs-field");
       if (wrap) wrap.classList.toggle("invalid", !ok);
       return ok;
     }
     function collect() {
-      var name = field("rs-name"), mobile = field("rs-mobile"),
-          email = field("rs-email"), product = field("rs-product"),
-          qty = field("rs-qty"), msg = field("rs-message");
+      var name = field("rs-name"),
+        mobile = field("rs-mobile"),
+        email = field("rs-email"),
+        product = field("rs-product"),
+        qty = field("rs-qty"),
+        msg = field("rs-message");
       var ok = true;
       ok = setValid(name, name.value.trim().length >= 3) && ok;
-      ok = setValid(mobile, /^[+]?[0-9\s-]{10,15}$/.test(mobile.value.trim())) && ok;
-      ok = setValid(email, email.value.trim() === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) && ok;
+      ok =
+        setValid(mobile, /^[+]?[0-9\s-]{10,15}$/.test(mobile.value.trim())) &&
+        ok;
+      ok =
+        setValid(
+          email,
+          email.value.trim() === "" ||
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()),
+        ) && ok;
       ok = setValid(product, product.value !== "") && ok;
       [name, mobile, email, product].forEach(function (inp) {
-        if (inp) inp.addEventListener("input", function () {
-          var w = inp.closest(".rs-field"); if (w) w.classList.remove("invalid");
-        });
+        if (inp)
+          inp.addEventListener("input", function () {
+            var w = inp.closest(".rs-field");
+            if (w) w.classList.remove("invalid");
+          });
       });
       return {
         ok: ok,
-        name: name.value.trim(), mobile: mobile.value.trim(), email: email.value.trim(),
-        product: product.options[product.selectedIndex].text, qty: qty.value.trim(), msg: msg.value.trim()
+        name: name.value.trim(),
+        mobile: mobile.value.trim(),
+        email: email.value.trim(),
+        product: product.options[product.selectedIndex].text,
+        qty: qty.value.trim(),
+        msg: msg.value.trim(),
       };
     }
     function textLines(d) {
-      return "Hello RS Industrial Solutions,%0A%0A" +
-        "Name: " + encodeURIComponent(d.name) + "%0A" +
-        "Mobile: " + encodeURIComponent(d.mobile) + "%0A" +
+      return (
+        "Hello RS Industrial Solutions,%0A%0A" +
+        "Name: " +
+        encodeURIComponent(d.name) +
+        "%0A" +
+        "Mobile: " +
+        encodeURIComponent(d.mobile) +
+        "%0A" +
         (d.email ? "Email: " + encodeURIComponent(d.email) + "%0A" : "") +
-        "Product: " + encodeURIComponent(d.product) + "%0A" +
+        "Product: " +
+        encodeURIComponent(d.product) +
+        "%0A" +
         (d.qty ? "Quantity: " + encodeURIComponent(d.qty) + "%0A" : "") +
         (d.msg ? "Requirement: " + encodeURIComponent(d.msg) + "%0A" : "") +
-        "%0APlease share price and details.";
+        "%0APlease share price and details."
+      );
     }
     var waBtn = document.getElementById("rs-enq-whatsapp");
     var mailBtn = document.getElementById("rs-enq-email");
-    if (waBtn) waBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      var d = collect();
-      if (!d.ok) { var f = form.querySelector(".rs-field.invalid input, .rs-field.invalid select"); if (f) f.focus(); return; }
-      window.open("https://wa.me/919582878796?text=" + textLines(d), "_blank", "noopener");
-    });
-    if (mailBtn) mailBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      var d = collect();
-      if (!d.ok) { var f2 = form.querySelector(".rs-field.invalid input, .rs-field.invalid select"); if (f2) f2.focus(); return; }
-      var subject = encodeURIComponent("Enquiry: " + d.product + " — " + d.name);
-      var body = decodeURIComponent(textLines(d)).replace(/%0A/g, "\n");
-      window.location.href = "mailto:rsindustrialsolutions@gmail.com?subject=" + subject + "&body=" + encodeURIComponent(body);
-    });
+    if (waBtn)
+      waBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var d = collect();
+        if (!d.ok) {
+          var f = form.querySelector(
+            ".rs-field.invalid input, .rs-field.invalid select",
+          );
+          if (f) f.focus();
+          return;
+        }
+        window.open(
+          "https://wa.me/919582878796?text=" + textLines(d),
+          "_blank",
+          "noopener",
+        );
+      });
+    if (mailBtn)
+      mailBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var d = collect();
+        if (!d.ok) {
+          var f2 = form.querySelector(
+            ".rs-field.invalid input, .rs-field.invalid select",
+          );
+          if (f2) f2.focus();
+          return;
+        }
+        var subject = encodeURIComponent(
+          "Enquiry: " + d.product + " — " + d.name,
+        );
+        var body = decodeURIComponent(textLines(d)).replace(/%0A/g, "\n");
+        window.location.href =
+          "mailto:rsindustrialsolutions@gmail.com?subject=" +
+          subject +
+          "&body=" +
+          encodeURIComponent(body);
+      });
   }
 
   /* ---------------- 9) Legacy enquiry page form -> WhatsApp ----------------
@@ -373,12 +488,18 @@
     if (!form || !form.parentNode) return;
     var note = document.createElement("p");
     note.className = "rs-legacy-enq-note";
-    note.innerHTML = "This enquiry form opens <strong>WhatsApp</strong> with your details pre-filled to RS Industrial Solutions (9582878796). Prefer talking? <a href=\"tel:+919582878796\">Call us</a> or <a href=\"brochure.pdf\" target=\"_blank\" rel=\"noopener\">download the brochure</a>.";
+    note.innerHTML =
+      'This enquiry form opens <strong>WhatsApp</strong> with your details pre-filled to RS Industrial Solutions (9582878796). Prefer talking? <a href="tel:+919582878796">Call us</a> or <a href="brochure.pdf" target="_blank" rel="noopener">download the brochure</a>.';
     form.parentNode.insertBefore(note, form.nextSibling);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      function field(sel) { return form.querySelector(sel); }
-      function val(sel) { var f = field(sel); return f ? f.value.trim() : ""; }
+      function field(sel) {
+        return form.querySelector(sel);
+      }
+      function val(sel) {
+        var f = field(sel);
+        return f ? f.value.trim() : "";
+      }
       var desc = val('[name="Description"]');
       var mob = val('[name="S_mobile"]').replace(/[^0-9]/g, "");
       var name = val('[name="fullname"]');
@@ -395,8 +516,18 @@
       if (name) lines.push("Name: " + name);
       lines.push("Mobile: " + mob);
       if (prod) lines.push("Product: " + prod);
-      lines.push("", "Requirement: " + desc, "", "Please share price and details.");
-      window.open("https://wa.me/919582878796?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      lines.push(
+        "",
+        "Requirement: " + desc,
+        "",
+        "Please share price and details.",
+      );
+      window.open(
+        "https://wa.me/919582878796?text=" +
+          encodeURIComponent(lines.join("\n")),
+        "_blank",
+        "noopener",
+      );
     });
   }
 
@@ -419,6 +550,7 @@
     initYear();
   }
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", init);
   else init();
 })();
