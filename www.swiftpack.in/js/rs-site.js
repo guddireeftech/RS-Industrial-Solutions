@@ -80,6 +80,9 @@
     Array.prototype.forEach.call(dropdowns, function (li) {
       var link = li.querySelector(".dropdown-toggle");
       if (!link) return;
+      if (li.querySelector(".dropdown-menu1")) {
+        li.classList.add("rs-drop-small");
+      }
       /* Neutralise legacy Bootstrap attributes so old (or newly loaded)
          Bootstrap JS can never double-toggle against this handler. */
       link.removeAttribute("data-bs-toggle");
@@ -102,7 +105,7 @@
             return; /* just opened by a touch tap — keep it open */
           li.classList.remove("rs-open");
           link.setAttribute("aria-expanded", "false");
-        }, 160);
+        }, 240);
       }
 
       /* Click / tap behaviour:
@@ -151,6 +154,23 @@
       li.addEventListener("mouseleave", function () {
         if (!isMobile()) scheduleClose();
       });
+      /* Close dropdown cleanly after selecting a submenu item (incl. hash links) */
+      Array.prototype.forEach.call(
+        li.querySelectorAll(".dropdown-menu a"),
+        function (subLink) {
+          subLink.addEventListener("click", function () {
+            closeAllDropdowns(header);
+            if (isMobile() && collapseEl) {
+              collapseEl.classList.remove("rs-open");
+              if (toggleBtn) {
+                toggleBtn.setAttribute("aria-expanded", "false");
+                var ic = toggleBtn.querySelector("i");
+                if (ic) ic.className = "fa fa-bars";
+              }
+            }
+          });
+        },
+      );
     });
 
     function closeAllDropdowns(scope, except) {

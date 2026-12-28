@@ -261,7 +261,10 @@ header.navct .navbar-nav {
 
 header.navct .navbar-nav>li {
   float: none !important;
-  position: static
+  position: static;
+  padding: 0 !important;
+  display: flex;
+  align-items: stretch;
 }
 
 header.navct .navbar-nav>li>a {
@@ -326,14 +329,18 @@ header.navct .dropdown-menu {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  position: absolute;
-  top: calc(100% - 6px);
-  border: none !important;
+  animation: none !important;
+  position: absolute !important;
+  top: calc(100% - 2px) !important;
+  border: 1px solid rgba(25, 25, 32, .08) !important;
   border-top: 4px solid var(--rs-red) !important;
-  border-radius: 0 0 12px 12px !important;
-  background: #fff;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, .20) !important;
-  padding: 16px !important;
+  border-radius: 0 0 14px 14px !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, .98), rgba(250, 250, 252, .98));
+  box-shadow:
+    0 24px 55px rgba(20, 20, 28, .16),
+    0 4px 12px rgba(20, 20, 28, .06) !important;
+  padding: 18px !important;
   margin: 0 !important;
   z-index: 1200;
   max-height: calc(100vh - 130px);
@@ -341,29 +348,60 @@ header.navct .dropdown-menu {
   transition: opacity .22s ease, transform .22s ease, visibility .22s
 }
 
+header.navct .dropdown-menu::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(224, 23, 42, .28),
+    transparent);
+  pointer-events: none
+}
+
 header.navct li.dropdown {
   position: static
 }
 
+header.navct li.dropdown.rs-drop-small {
+  position: relative !important
+}
+
 header.navct .dropdown-menu.megamenu {
-  left: 50%;
-  width: min(1020px, 96vw);
+  left: 50% !important;
+  right: auto !important;
+  width: min(1280px, 96vw) !important;
   min-width: 0 !important;
-  transform: translateX(-50%) translateY(14px)
+  transform: translateX(-50%) translateY(10px)
 }
 
 header.navct .dropdown-menu.dropdown-menu1 {
-  left: 50%;
-  width: 300px;
+  left: 0 !important;
+  right: auto !important;
+  width: 280px !important;
   min-width: 0 !important;
-  transform: translateX(-50%) translateY(14px)
+  transform: translateY(10px)
 }
 
-header.navct li.rs-open>.dropdown-menu {
+header.navct li.rs-open>.dropdown-menu.megamenu {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transform: translateX(-50%) translateY(0)
+}
+
+header.navct li.rs-open>.dropdown-menu.dropdown-menu1 {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0)
+}
+
+header.navct .dropdown-menu .list-unstyled {
+  border-right: none !important
 }
 
 header.navct .dropdown-menu .row {
@@ -400,22 +438,67 @@ header.navct .dropdown-menu li:last-child {
 header.navct .dropdown-menu li a {
   display: block;
   text-decoration: none;
-  padding: 7px 6px;
-  font-size: 13.5px;
+  position: relative;
+  padding: 8px 10px 8px 24px;
+  font-size: 12px;
   line-height: 1.35;
   color: #45454f !important;
   text-transform: none;
   font-weight: 500;
-  transition: color .18s, transform .18s, background .18s;
-  border-radius: 6px
+  white-space: nowrap;
+  overflow: visible;
+  transition: color .18s, transform .18s, background .18s, box-shadow .18s;
+  border-radius: 7px
+}
+
+header.navct .dropdown-menu li a::before {
+  content: "\f105";
+  font-family: FontAwesome;
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  color: #b9b9c1;
+  font-size: 12px;
+  transform: translateY(-50%);
+  transition: color .18s, transform .18s
 }
 
 header.navct .dropdown-menu li a:hover,
 header.navct .dropdown-menu li a:focus-visible {
   color: var(--rs-red) !important;
   background: var(--rs-red-soft);
-  transform: translateX(4px);
+  box-shadow: inset 3px 0 0 var(--rs-red);
+  transform: translateX(3px);
   text-decoration: none
+}
+
+header.navct .dropdown-menu li a:hover::before,
+header.navct .dropdown-menu li a:focus-visible::before {
+  color: var(--rs-red);
+  transform: translate(2px, -50%)
+}
+
+header.navct li.rs-open>.dropdown-menu li {
+  animation: rsMenuItemIn .32s ease both
+}
+
+header.navct li.rs-open>.dropdown-menu li:nth-child(2n) {
+  animation-delay: .025s
+}
+
+header.navct li.rs-open>.dropdown-menu li:nth-child(3n) {
+  animation-delay: .05s
+}
+
+@keyframes rsMenuItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px)
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0)
+  }
 }
 
 header.navct .dropdown-menu .rs-menu-head {
@@ -489,6 +572,7 @@ header.navct .rs-menu-foot a {
   }
 
   header.navct .navbar-nav>li {
+    display: block;
     border-bottom: 1px solid #f0f0f3
   }
 
@@ -502,35 +586,47 @@ header.navct .rs-menu-foot a {
     display: none
   }
 
-  header.navct .dropdown-menu {
+  header.navct li.dropdown.rs-drop-small {
+    position: static !important
+  }
+
+  header.navct .dropdown-menu,
+  header.navct .dropdown-menu.megamenu,
+  header.navct .dropdown-menu.dropdown-menu1 {
     position: static !important;
-    width: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
     min-width: 0 !important;
     transform: none !important;
     box-shadow: none !important;
     border-top: none !important;
     border-radius: 0 !important;
     padding: 4px 10px 12px !important;
-    display: none;
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    display: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
     transition: none;
-    background: #fafafc
+    background: #fafafc;
+    max-height: none;
+    overflow: visible
   }
 
-  header.navct li.rs-open>.dropdown-menu {
-    display: block;
+  header.navct li.rs-open>.dropdown-menu,
+  header.navct li.rs-open>.dropdown-menu.megamenu,
+  header.navct li.rs-open>.dropdown-menu.dropdown-menu1 {
+    display: block !important;
     transform: none !important
   }
 
   /* Legacy st.css opens menus on :hover — disable on touch/mobile widths */
   header.navct .dropdown:hover>.dropdown-menu {
-    display: none
+    display: none !important
   }
 
   header.navct li.rs-open.dropdown:hover>.dropdown-menu {
-    display: block
+    display: block !important
   }
 
   header.navct .dropdown-menu [class*="col-"] {
@@ -543,8 +639,22 @@ header.navct .rs-menu-foot a {
   }
 
   header.navct .dropdown-menu li a {
-    padding: 9px 8px;
-    font-size: 14px
+    padding: 9px 8px 9px 24px;
+    font-size: 14px;
+    border-radius: 6px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip
+  }
+
+  header.navct .dropdown-menu li a:hover,
+  header.navct .dropdown-menu li a:focus-visible {
+    transform: none
+  }
+
+  header.navct .dropdown-menu::before,
+  header.navct li.rs-open>.dropdown-menu li {
+    display: none
   }
 
   header.navct .navbar-brand img {
@@ -2161,4 +2271,66 @@ header.navct .rs-menu-foot a {
 .rs-legacy-enq-note a {
   color: #b31222;
   font-weight: 700
+}
+
+/* ---------- Logo-theme override: replace legacy skyblue / teal text ---------- */
+a {
+  color: var(--rs-black)
+}
+
+a:hover,
+a:focus {
+  color: var(--rs-red)
+}
+
+.breadcrumb>li>a {
+  color: var(--rs-red);
+  font-weight: 600
+}
+
+.breadcrumb>li>a:hover {
+  color: var(--rs-black)
+}
+
+.ins-det h1,
+.ins-det h2,
+.ins-det H1,
+.ins-det H2 {
+  color: var(--rs-red) !important
+}
+
+.ins-det a {
+  color: var(--rs-red)
+}
+
+.ins-det a:hover {
+  color: var(--rs-black)
+}
+
+.bef {
+  background-color: var(--rs-red-soft) !important;
+  color: var(--rs-black) !important;
+  border-left: 4px solid var(--rs-red)
+}
+
+.pro-rd:hover {
+  background: var(--rs-black) !important
+}
+
+.comd {
+  background: var(--rs-black) !important;
+  color: var(--rs-red) !important
+}
+
+.comd:hover {
+  background: var(--rs-red) !important
+}
+
+.vdo-cnt a:hover {
+  background: var(--rs-black) !important;
+  border-color: #000 !important
+}
+
+.check-icon {
+  background: var(--rs-red) !important
 }
